@@ -3,7 +3,8 @@ import { ProductMgModel } from '../models/products.js'
 import { validationResult } from 'express-validator'
 export const getAll = async (req,res)=>{
     try {
-        const data = await ProductModel.findAll()
+        // const data = await ProductModel.findAll()
+        const data = await ProductMgModel.find()
         res.status(200).send({message:"Lấy thành công",data:data})
     } catch (error) {
         console.log(error);        
@@ -31,7 +32,8 @@ export const getById = async (req,res)=>{
     const {id} = req.params
     // Tìm xem id có tồn tại hay không
     try {
-        const check = await ProductModel.findById(id)
+        // const check = await ProductModel.findById(id)
+        const check = await ProductMgModel.findById(id)
         if (!check) res.status(404).send({message:"Không tìm thấy sản phẩm"})
        // Thực hiện cập nhật   
         res.status(200).send({message:"Lấy thành công",data:check})
@@ -47,10 +49,12 @@ export const update = async (req,res)=>{
     const body = req.body
     // Tìm xem id có tồn tại hay không
     try {
-        const check = await ProductModel.findById(id)
+        // const check = await ProductModel.findById(id)
+        const check = await ProductMgModel.findById(id)
         if (!check) res.status(404).send({message:"Không tìm thấy sản phẩm"})
        // Thực hiện cập nhật   
-        const update = await ProductModel.update(id,body)
+        // const update = await ProductModel.update(id,body)
+        const update = await ProductMgModel.findByIdAndUpdate(id,body,{new:true})
         res.status(200).send({message:"Cập nhật thành công",data:update})
     } catch (error) {
         console.log(error);        
@@ -62,10 +66,12 @@ export const deleteProduct = async (req,res)=>{
     const {id} = req.params
     // Tìm xem id có tồn tại hay không
     try {
-        const check = await ProductModel.findById(id)
+        // const check = await ProductModel.findById(id)
+        const check = await ProductMgModel.findById(id)
         if (!check) res.status(404).send({message:"Không tìm thấy sản phẩm"})
        // Thực hiện cập nhật   
-        const data = await ProductModel.DeleteById(id)
+        // const data = await ProductModel.DeleteById(id)
+        const data = await ProductMgModel.findByIdAndDelete(id)
         res.status(200).send({message:"Xóa thành công",data:check})
     } catch (error) {       
         res.status(500).send({message:"Xóa thất bại"})

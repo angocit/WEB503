@@ -35,6 +35,6 @@ const productSchema = mongoose.Schema({
     image:String,
     price:Number
 },{
-    timestamp:true
+    timestamps:true
 })
 export const ProductMgModel = mongoose.model("products",productSchema)
