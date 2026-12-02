@@ -1,3 +1,4 @@
+import mongoose from "mongoose"
 import { db } from "../config/db.js"
 
 const findAll = async ()=>{
@@ -28,3 +29,12 @@ const DeleteById = async (id)=>{
     return data||null
 }
 export default {findAll,create,update,findById,DeleteById}
+// Mongodb
+const productSchema = mongoose.Schema({
+    name:String,
+    image:String,
+    price:Number
+},{
+    timestamp:true
+})
+export const ProductMgModel = mongoose.model("products",productSchema)

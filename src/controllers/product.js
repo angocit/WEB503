@@ -1,4 +1,5 @@
 import ProductModel from '../models/products.js'
+import { ProductMgModel } from '../models/products.js'
 import { validationResult } from 'express-validator'
 export const getAll = async (req,res)=>{
     try {
@@ -17,8 +18,9 @@ export const create = async (req,res)=>{
     }
     const body = req.body
     try {
-        const result = await ProductModel.create(body)
-        res.status(201).send({message:"Thêm mới thành công",data:{...body,id:result.insertId}})
+        // const result = await ProductModel.create(body) // Tạo bằng mysql
+        const result = await new ProductMgModel(body).save()
+        res.status(201).send({message:"Thêm mới thành công",data:result})
     } catch (error) {
         console.log(error);
         res.status(500).send({message:"Thêm thất bại"})
