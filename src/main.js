@@ -1,5 +1,5 @@
 import express from 'express'
-import { testConnectDB } from './config/db.js'
+import { ConnectMGdb, testConnectDB } from './config/db.js'
 import ProductRouter from './router/product.js'
 import authRouter from './router/auth.js'
 const app = express()
@@ -10,6 +10,7 @@ const port = 3000
 app.use('/',ProductRouter)
 app.use('/',authRouter)
 app.listen(port,async ()=>{
-    await testConnectDB()
+    // await testConnectDB()
+    await ConnectMGdb()
     console.log(`Server đang chạy ở cổng http://localhost:${port}`);    
 })
